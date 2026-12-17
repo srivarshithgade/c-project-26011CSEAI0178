@@ -1,20 +1,20 @@
 #include <stdio.h>
-#include <ctype.h>  // For toupper() to convert lowercase to uppercase
+#include <ctype.h> 
 
 #define MAX_STUDENTS 50
 #define MAX_DAYS 10
 
-// Data structure as specified
+
 struct StudentAttendance {
     int rollNo;
     char name[50];
-    char days[MAX_DAYS];   // Stores 'P', 'A', or 'L' (or '-' if not recorded yet)
-    float presentCount;    // float so it can hold 0.5 if Leave is counted as 0.5
+    char days[MAX_DAYS];   
+    float presentCount;    
     int totalSessions;
     float attendancePct;
 };
 
-// Rule: Treat 'P' as 1.0, 'L' as 0.5, and 'A' as 0.0
+
 void calculateAttendance(struct StudentAttendance *s) {
     s->presentCount = 0.0;
     s->totalSessions = 0;
@@ -24,7 +24,7 @@ void calculateAttendance(struct StudentAttendance *s) {
             s->presentCount += 1.0;
             s->totalSessions++;
         } else if (s->days[i] == 'L') {
-            s->presentCount += 0.5; // Change to 0.0 if you want Leave to count as 0
+            s->presentCount += 0.5; 
             s->totalSessions++;
         } else if (s->days[i] == 'A') {
             s->totalSessions++;
@@ -38,12 +38,12 @@ void calculateAttendance(struct StudentAttendance *s) {
     }
 }
 
-// Helper function to get a valid status ('P', 'A', or 'L')
+
 char getValidStatus(void) {
     char ch;
     while (1) {
-        scanf(" %c", &ch);       // Space before %c ignores leftover newline characters
-        ch = (char)toupper((unsigned char)ch); // Normalize lowercase ('p'/'a'/'l') to uppercase
+        scanf(" %c", &ch);       
+        ch = (char)toupper((unsigned char)ch); 
 
         if (ch == 'P' || ch == 'A' || ch == 'L') {
             return ch;
@@ -68,23 +68,23 @@ int main(void) {
         return 1;
     }
 
-    // 1. Add student details and initialize days with '-'
+    
     for (int i = 0; i < n; i++) {
         printf("\nEnter details for Student %d:\n", i + 1);
         printf("Roll No: ");
         scanf("%d", &students[i].rollNo);
         printf("Name: ");
-        scanf(" %49[^\n]", students[i].name); // Allows spaces in student names
+        scanf(" %49[^\n]", students[i].name); 
 
         for (int d = 0; d < MAX_DAYS; d++) {
-            students[i].days[d] = '-'; // '-' means not marked yet
+            students[i].days[d] = '-'; 
         }
         students[i].presentCount = 0;
         students[i].totalSessions = 0;
         students[i].attendancePct = 0.0;
     }
 
-    // 2. Main Menu Loop
+    
     while (1) {
         printf("\n--- MENU ---\n");
         printf("1. Record attendance for a session (all students)\n");
@@ -158,7 +158,7 @@ int main(void) {
                 if (students[i].totalSessions > 0 && students[i].attendancePct < 75.0) {
                     shortageFound = 1;
 
-                    // Count how many consecutive future 'P' sessions are needed to reach 75%
+                    
                     float tempPresent = students[i].presentCount;
                     int tempTotal = students[i].totalSessions;
                     int needed = 0;
