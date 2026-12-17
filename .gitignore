@@ -1,0 +1,7 @@
+# Compiled binaries
+attendance
+a.out
+*.out
+*.o
+*.exe
+.DS_Store
